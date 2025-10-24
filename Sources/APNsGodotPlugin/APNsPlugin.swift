@@ -62,11 +62,12 @@ class APNsPlugin: Object {
     }
 
     // MARK: - Callable Methods (GDScript → Swift)
+    // Note: Using snake_case for GDScript convention compatibility
 
     /// Request notification permissions from the user
     /// Returns true if request was initiated successfully
     @Callable
-    func requestNotificationPermission() -> Bool {
+    func request_notification_permission() -> Bool {
         print("[APNsPlugin] Requesting notification permissions...")
 
         let center = UNUserNotificationCenter.current()
@@ -96,7 +97,7 @@ class APNsPlugin: Object {
     /// Check current notification permission status
     /// Calls back asynchronously via permissionStatusChanged signal
     @Callable
-    func checkPermissionStatus() {
+    func check_permission_status() {
         print("[APNsPlugin] Checking permission status...")
 
         let center = UNUserNotificationCenter.current()
@@ -112,7 +113,7 @@ class APNsPlugin: Object {
     /// Register for remote notifications
     /// Triggers iOS to request APNs token from Apple servers
     @Callable
-    func registerForRemoteNotifications() {
+    func register_for_remote_notifications() {
         print("[APNsPlugin] Registering for remote notifications...")
         DispatchQueue.main.async {
             UIApplication.shared.registerForRemoteNotifications()
@@ -122,14 +123,14 @@ class APNsPlugin: Object {
     /// Get cached APNs device token (synchronous)
     /// Returns empty string if no token available yet
     @Callable
-    func getDeviceToken() -> String {
+    func get_device_token() -> String {
         print("[APNsPlugin] Getting cached device token: \(cachedToken.isEmpty ? "empty" : "available")")
         return cachedToken
     }
 
     /// Check if a device token is available
     @Callable
-    func hasDeviceToken() -> Bool {
+    func has_device_token() -> Bool {
         return !cachedToken.isEmpty
     }
 
