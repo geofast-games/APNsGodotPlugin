@@ -31,9 +31,25 @@ class APNsPlugin: Object {
 
     // MARK: - Initialization
 
-    override required init() {
+    /// Standard initialization (called when instantiated from GDScript)
+    required override init() {
         super.init()
         print("[APNsPlugin] Initializing iOS push notification plugin")
+
+        // Load cached token from UserDefaults if available
+        if let savedToken = UserDefaults.standard.string(forKey: userDefaultsTokenKey) {
+            cachedToken = savedToken
+            print("[APNsPlugin] Loaded cached token: \(savedToken.prefix(20))...")
+        }
+
+        // Set up notification center delegate (if app delegate allows)
+        setupNotificationDelegate()
+    }
+
+    /// Native handle initialization (required for GDExtension lifecycle)
+    required init(nativeHandle: UnsafeRawPointer) {
+        super.init(nativeHandle: nativeHandle)
+        print("[APNsPlugin] Initializing from native handle")
 
         // Load cached token from UserDefaults if available
         if let savedToken = UserDefaults.standard.string(forKey: userDefaultsTokenKey) {
@@ -165,22 +181,9 @@ class APNsPlugin: Object {
 
 // MARK: - Plugin Registration
 
-/// Initialize the plugin - called by Godot when extension loads
-@_cdecl("swift_entry_point")
-public func swift_entry_point(
-    godot_get_proc_address: OpaquePointer?,
-    library: OpaquePointer?,
-    extensionPtr: UnsafeMutablePointer<GDExtensionInitialization>?
-) -> UInt8 {
-    print("[APNsPlugin] Swift entry point called")
-
-    guard let godot_get_proc_address = godot_get_proc_address,
-          let library = library,
-          let extensionPtr = extensionPtr else {
-        print("[APNsPlugin] Failed to initialize: missing parameters")
-        return 0
-    }
-
-    initializeSwiftModule(godot_get_proc_address, library, extensionPtr, initLevel: .scene, type: APNsPlugin.self)
-    return 1
-}
+/// Initialize the plugin using modern SwiftGodot macro
+/// Entry symbol: "apnsplugin" (must match .gdextension configuration)
+#initSwiftExtension(
+    cdecl: "apnsplugin",
+    types: [APNsPlugin.self]
+)

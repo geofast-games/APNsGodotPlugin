@@ -16,8 +16,8 @@ let package = Package(
             targets: ["APNsGodotPlugin"]),
     ],
     dependencies: [
-        // SwiftGodot dependency from GitHub
-        .package(url: "https://github.com/migueldeicaza/SwiftGodot", branch: "main"),
+        // SwiftGodot dependency from GitHub (pinned to stable commit)
+        .package(url: "https://github.com/migueldeicaza/SwiftGodot", revision: "7e4c34ccbc149cd61de3c8fa76a09f84bf5583f5"),
     ],
     targets: [
         // Main plugin target with SwiftGodot dependency

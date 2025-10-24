@@ -100,12 +100,18 @@ func store_token_in_backend(token: String, platform: String):
 ## Building
 
 ```bash
-# Build for iOS device (arm64)
-./build.sh
+# Build for iOS device (debug)
+./build.sh debug ios
 
-# Framework will be at:
-# .build/arm64-apple-ios/debug/APNsGodotPlugin.framework
+# Build for release
+./build.sh release ios
+
+# Frameworks will be at:
+# Debug:   .build/arm64-apple-ios/Build/Products/Debug-iphoneos/APNsGodotPlugin.framework
+# Release: .build/arm64-apple-ios/Build/Products/Release-iphoneos/APNsGodotPlugin.framework
 ```
+
+**Note:** This uses `xcodebuild` for proper cross-compilation. The `swift build` command has known issues with iOS cross-compilation.
 
 ## Integration with Godot Project
 
@@ -119,7 +125,13 @@ See [Integration Guide](INTEGRATION.md) for step-by-step instructions on:
 
 - ✅ Day 1: Swift Package setup complete
 - ✅ Day 2: APNsPlugin implementation complete
-- ⏳ Day 3: Godot integration (pending)
+- ✅ Day 3: Godot integration complete
+- ✅ Refactor: Aligned with SwiftGodotIosPlugins production pattern
+  - Modern `#initSwiftExtension` macro
+  - Dual initializer pattern
+  - xcodebuild-based compilation
+  - Separate debug/release frameworks
+  - Pinned SwiftGodot dependency
 - ⏳ Day 4: Device testing (pending)
 - ⏳ Day 5: Backend integration (pending)
 
