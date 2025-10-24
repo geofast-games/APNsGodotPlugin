@@ -1,5 +1,5 @@
 {
-  "originHash" : "1ab1a8ee96c32665156fd72d5170b4cd702b8822117fd4d43a5ec667332d131f",
+  "originHash" : "2434c163d824a13dc27fc3e9634a6987709849d5b9fe2c3a44dfba9cafb4d25d",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -24,8 +24,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/migueldeicaza/SwiftGodot",
       "state" : {
-        "branch" : "main",
-        "revision" : "38aade895d184577a13cb7d2ab6c0382d45939a2"
+        "revision" : "7e4c34ccbc149cd61de3c8fa76a09f84bf5583f5"
       }
     }
   ],

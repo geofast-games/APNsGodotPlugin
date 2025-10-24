@@ -25,6 +25,9 @@ let package = Package(
             name: "APNsGodotPlugin",
             dependencies: [
                 .product(name: "SwiftGodot", package: "SwiftGodot"),
+            ],
+            swiftSettings: [
+                .swiftLanguageMode(.v5)  // Use Swift 5 mode to avoid strict concurrency checking
             ]),
         .testTarget(
             name: "APNsGodotPluginTests",

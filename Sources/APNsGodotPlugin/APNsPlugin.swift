@@ -12,27 +12,27 @@ class APNsPlugin: Object {
     /// Emitted when APNs device token is received
     /// GDScript receives as "apns_token_received" (snake_case)
     @Signal
-    var apnsTokenReceived: String
+    var apnsTokenReceived: SignalWithArguments<String>
 
     /// Emitted when notification permission status changes
     /// GDScript receives as "permission_status_changed" (snake_case)
     @Signal
-    var permissionStatusChanged: Bool
+    var permissionStatusChanged: SignalWithArguments<Bool>
 
     /// Emitted when a notification is received while app is open
     /// GDScript receives as "notification_received" (snake_case)
     @Signal
-    var notificationReceived: String
+    var notificationReceived: SignalWithArguments<String>
 
     // MARK: - Properties
 
-    private var cachedToken: String = ""
+    nonisolated(unsafe) private var cachedToken: String = ""
     private let userDefaultsTokenKey = "apns_device_token"
 
     // MARK: - Initialization
 
     /// Standard initialization (called when instantiated from GDScript)
-    required override init() {
+    required init() {
         super.init()
         print("[APNsPlugin] Initializing iOS push notification plugin")
 
